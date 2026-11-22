@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+*.pt
+*.pth
+*.onnx
+*.engine
+/datasets/
+/weights/
+/runs/
+/logs/
+/videos/
