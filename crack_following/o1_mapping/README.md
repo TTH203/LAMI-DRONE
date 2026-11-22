@@ -1,6 +1,6 @@
 # O1 – Tái tạo và đo hình học ngoại tuyến
 
-A: chuỗi ảnh → căn chỉnh và ghép màu → phân đoạn ảnh ghép → đo.
-B: chuỗi ảnh → phân đoạn từng ảnh → biến đổi và hợp nhất mask → đo.
+- [Quy trình A](pipeline_a/): ghép ảnh màu → phân đoạn ảnh ghép bằng YOLO → skeleton, EDT và EOB.
+- [Quy trình B](pipeline_b/): phân đoạn từng ảnh bằng YOLO → căn chỉnh và hợp nhất mask → skeleton, EDT và EOB.
 
-Dùng chung phép căn chỉnh SIFT + RANSAC, hệ tọa độ đầu ra, code skeleton/EDT/EOB và tham chiếu độc lập. Báo cáo sai số căn chỉnh, chiều dài, chiều rộng và tính liên thông. Minh phụ trách skeleton/EDT. Phong phụ trách EOB và đưa mask YOLO vào phép thử chung.
+Hai quy trình dùng chung phép căn chỉnh SIFT + RANSAC, hệ tọa độ đầu ra, code đo và tham chiếu độc lập. Báo cáo sai số căn chỉnh, chiều dài, chiều rộng và khả năng kết nối ở vùng chồng lấp.
