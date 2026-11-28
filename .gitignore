@@ -8,7 +8,9 @@ __pycache__/
 *.onnx
 *.engine
 /datasets/
-/weights/
+/weights/**
+!/weights/**/
+!/weights/**/*.pt
 /runs/
 /logs/
 /videos/
