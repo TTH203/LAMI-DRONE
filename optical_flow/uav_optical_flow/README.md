@@ -1,5 +1,14 @@
 # UAV Optical Flow - Raspberry Pi 4 + LiDAR + Pixhawk (bản v13.1-2026.11.14)
 
+## Tìm file theo công việc
+
+- Chạy trên Pi: `main.py`, `config.yaml`, `requirements.txt`.
+- Kiểm tra kết nối và thuật toán: `check_*.py`, `test_lidar.py`, `run_selftest.py`, `benchmark_flow.py`.
+- Cài tự khởi động: `install_autostart.sh`.
+- Tham số bộ điều khiển: [pixhawk/](pixhawk/).
+- Hướng dẫn: [sử dụng](docs/HUONG_DAN.md), [khóa vị trí XY](docs/XY_LOCK_README.md).
+
+
 ## Sơ đồ hệ thống
 ```
 Camera Module 3 ─CSI──────► Pi (main.py: optical flow -> X, Y, vận tốc)  [hoặc webcam USB]
@@ -27,8 +36,8 @@ Pixhawk USB / radio TELEM1 ──► Mission Planner (laptop)
 | `run_selftest.py` | 6 bài tự kiểm tra thuật toán (không cần phần cứng) |
 | `install_autostart.sh` | **Cài 1 lần**: main.py tự chạy mỗi khi cắm nguồn Pi (dịch vụ systemd) |
 | `setup_mavlink_router.sh` | (Tùy chọn) dùng chung Pixhawk cho nhiều chương trình qua UDP |
-| `pixhawk_telem2.param` | SERIAL2_PROTOCOL = 2, SERIAL2_BAUD = 115 |
-| `pixhawk_opticalflow.param` | FLOW_TYPE = 5 (Pixhawk nhận Pi là cảm biến optical flow) |
+| `pixhawk/pixhawk_telem2.param` | SERIAL2_PROTOCOL = 2, SERIAL2_BAUD = 115 |
+| `pixhawk/pixhawk_opticalflow.param` | FLOW_TYPE = 5 (Pixhawk nhận Pi là cảm biến optical flow) |
 | `pixhawk_rangefinder_mavlink.param` | RNGFND1_TYPE = 10, RNGFND1_ORIENT = 25 (LiDAR làm rangefinder) |
 
 ## Cài đặt & chạy (làm theo thứ tự)
@@ -204,7 +213,7 @@ Pixhawk ──USB hoặc radio TELEM1──► Mission Planner
 ```
 
 **Pixhawk** (Mission Planner → Config → Full Parameter List → Load from file):
-* `pixhawk_telem2.param`: `SERIAL2_PROTOCOL = 2`, `SERIAL2_BAUD = 115`
+* `pixhawk/pixhawk_telem2.param`: `SERIAL2_PROTOCOL = 2`, `SERIAL2_BAUD = 115`
 * Không chặn chuyển tiếp: `SERIAL2_OPTIONS` bit 10 = 0 (firmware ≤ 4.6) hoặc `MAVn_OPTIONS` bit 1 = 0 (firmware 4.7+)
 * Tùy chọn `pixhawk_rangefinder_mavlink.param`: `RNGFND1_TYPE = 10`, `RNGFND1_ORIENT = 25`, rồi
   `RNGFND1_MIN_CM = 10`, `RNGFND1_MAX_CM = 1000` (≤ 4.6) hoặc `RNGFND1_MIN = 0.1`, `RNGFND1_MAX = 10` (4.7+).
@@ -220,7 +229,7 @@ Khi chạy main.py, dòng `[Pipeline]` mỗi 5 s cho biết từng chặng OK ha
 ## 7. Optical flow hiện trên Mission Planner (opt_m_x, opt_m_y, opt_qua) - v13
 
 Pi gửi gói OPTICAL_FLOW mỗi khung hình -> Pixhawk nhận Pi là cảm biến optical flow.
-* Pixhawk: `FLOW_TYPE = 5` (file `pixhawk_opticalflow.param`) rồi KHỞI ĐỘNG LẠI Pixhawk.
+* Pixhawk: `FLOW_TYPE = 5` (file `pixhawk/pixhawk_opticalflow.param`) rồi KHỞI ĐỘNG LẠI Pixhawk.
 * Mission Planner tab Status: `opt_m_x`, `opt_m_y` (rad/s, dòng quang đã trừ gyro), `opt_qua` (0-255).
   `opt_x`, `opt_y` có thể luôn 0 (Pixhawk gửi dạng số nguyên).
 * Kiểm tra chiều/tỉ lệ: đặt camera nhìn mặt sàn có hoa văn, lắc drone bằng tay quanh trục roll rồi pitch
